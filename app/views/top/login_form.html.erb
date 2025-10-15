@@ -1,0 +1,7 @@
+<%= form_with url: top_login_path, method: :post, local: true do |form| %>
+  <p>
+    ユーザーID：<%= form.text_field :uid %><br>
+    パスワード：<%= form.password_field :pass %><br>
+    <%= form.submit "ログイン" %>
+  </p>
+<% end %>

@@ -1,0 +1,43 @@
+<h1>つぶやきアプリ</h1>
+
+<% if session[:login_uid] %>
+  <p>
+    <%= session[:login_uid] %> さん、ログイン中です。
+    <%= link_to 'ログアウト', top_logout_path %>
+  </p>
+
+  <h2>新規ツイート</h2>
+  <%= form_with url: tweets_path, method: :post, local: true do |form| %>
+    <p>
+      <%= form.text_area :message, rows: 3, cols: 40, placeholder: "いまどうしてる？" %><br>
+      <%= form.submit "ツイートする" %>
+    </p>
+  <% end %>
+
+<% else %>
+  <p><%= link_to 'ログイン', top_login_form_path %> してください。</p>
+<% end %>
+
+<hr>
+
+<h2>ツイート一覧</h2>
+
+<% @tweets.each do |tweet| %>
+  <div style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+    <p><strong><%= tweet.user.uid %></strong>：</p>
+    <p><%= tweet.message %></p>
+
+    <% if session[:login_uid] %>
+      <% user = User.find_by(uid: session[:login_uid]) %>
+      <% if tweet.likes.exists?(user_id: user.id) %>
+        <%= link_to 'いいね削除', like_path(tweet),
+              data: { turbo_method: :delete } %>
+      <% else %>
+        <%= link_to 'いいね', likes_path(tweet_id: tweet.id),
+              data: { turbo_method: :post } %>
+      <% end %>
+    <% end %>
+
+    <p>❤️ <%= tweet.likes.count %>件</p>
+  </div>
+<% end %>

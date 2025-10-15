@@ -1,0 +1,11 @@
+<h1>ツイート一覧</h1>
+
+<% @tweets.each do |tweet| %>
+  <p><%= tweet.user.uid %>: <%= tweet.message %></p>
+
+  <% if current_user.like_tweets.include?(tweet) %>
+    <%= button_to "いいね解除", like_path(tweet_id: tweet.id), method: :delete %>
+  <% else %>
+    <%= button_to "いいね", likes_path(tweet_id: tweet.id), method: :post %>
+  <% end %>
+<% end %>
